@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi ToDo List - Design</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #121212;
+            --bg-secondary: #1E1E1E;
+            --bg-tertiary: #0F0F0F;
+            --primary: #6200EE;
+            --secondary: #00E5FF;
+            --accent: #D500F9;
+            --text-primary: #FFFFFF;
+            --text-secondary: #9E9E9E;
+            --text-grey: #6B6B6B;
+            --error: #F44336;
+            --success: #4CAF50;
+            --gradient-1: linear-gradient(135deg, #7F00FF, #00E5FF);
+            --gradient-2: linear-gradient(135deg, #D500F9, #00E5FF);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           SCREEN CONTAINERS
+           ============================================ */
+        .screen {
+            display: none;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ============================================
+           SPLASH SCREEN
+           ============================================ */
+        #splash-screen {
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg-tertiary);
+        }
+
+        .splash-logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 25px;
+            background: var(--gradient-2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(213, 0, 249, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        .splash-logo i {
+            font-size: 60px;
+            color: var(--text-primary);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .splash-title {
+            margin-top: 30px;
+            font-size: 28px;
+            font-weight: bold;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .splash-subtitle {
+            margin-top: 10px;
+            color: var(--text-secondary);
+        }
+
+        .splash-loader {
+            margin-top: 80px;
+            color: var(--accent);
+            font-size: 24px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ============================================
+           LOGIN SCREEN
+           ============================================ */
+        #login-screen {
+            justify-content: center;
+            padding: 24px;
+            background-color: var(--bg-tertiary);
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .login-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+        }
+
+        .login-icon i {
+            font-size: 40px;
+            color: var(--secondary);
+        }
+
+        .login-icon.register-mode {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(213, 0, 249, 0.3);
+        }
+
+        .login-icon.register-mode i {
+            color: var(--accent);
+        }
+
+        .login-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .input-group input::placeholder {
+            color: var(--text-grey);
+        }
+
+        .input-group input:focus {
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-grey);
+        }
+
+        .input-with-icon input {
+            padding-left: 45px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            background: var(--accent);
+            color: var(--text-primary);
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(213, 0, 249, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .toggle-mode {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .toggle-mode span {
+            color: var(--text-secondary);
+        }
+
+        .toggle-mode a {
+            color: var(--secondary);
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        /* ============================================
+           HOME SCREEN
+           ============================================ */
+        #home-screen {
+            padding-top: 20px;
+            padding-bottom: 80px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .header-left h4 {
+            color: var(--text-secondary);
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .header-left h2 {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar-small {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-secondary);
+            overflow: hidden;
+        }
+
+        .avatar-small i {
+            font-size: 20px;
+            color: var(--text-primary);
+        }
+
+        .avatar-small img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .btn-logout {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            border: none;
+            background: rgba(244, 67, 54, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .btn-logout i {
+            color: var(--error);
+            font-size: 18px;
+        }
+
+        /* ============================================
+           GRADIENT BANNER
+           ============================================ */
+        .gradient-banner {
+            width: 100%;
+            padding: 20px;
+            border-radius: 20px;
+            background: var(--gradient-1);
+            box-shadow: 0 8px 15px rgba(127, 0, 255, 0.4);
+            margin-bottom: 20px;
+        }
+
+        .gradient-banner .date {
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        .gradient-banner .subtitle {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        .gradient-banner .focus {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* ============================================
+           TASK LIST
+           ============================================ */
+        .task-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            margin-bottom: 12px;
+            border-left: 4px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .task-item:hover {
+            transform: translateX(5px);
+        }
+
+        .task-item.selected {
+            border-left-color: var(--secondary);
+        }
+
+        .task-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--secondary);
+            border-radius: 6px;
+            margin-right: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .task-checkbox:hover {
+            background: rgba(0, 229, 255, 0.2);
+        }
+
+        .task-info {
+            flex: 1;
+        }
+
+        .task-title {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .task-date {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .task-delete {
+            background: none;
+            border: none;
+            color: var(--error);
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* ============================================
+           EMPTY STATE
+           ============================================ */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state i {
+            font-size: 80px;
+            color: var(--text-grey);
+            opacity: 0.3;
+        }
+
+        .empty-state p {
+            color: var(--text-secondary);
+            font-size: 18px;
+            margin-top: 20px;
+        }
+
+        /* ============================================
+           CALENDAR VIEW
+           ============================================ */
+        .calendar-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .calendar-scroll {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .calendar-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .calendar-day {
+            min-width: 70px;
+            padding: 15px;
+            border-radius: 20px;
+            background: var(--bg-secondary);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .calendar-day:hover {
+            transform: translateY(-5px);
+        }
+
+        .calendar-day.selected {
+            background: var(--primary);
+            border-color: var(--secondary);
+        }
+
+        .calendar-day .day-name {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .calendar-day.selected .day-name {
+            color: var(--text-primary);
+        }
+
+        .calendar-day .day-number {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .calendar-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--secondary);
+            margin: 8px auto 0;
+        }
+
+        /* ============================================
+           HISTORY TAB
+           ============================================ */
+        .history-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: rgba(30, 30, 30, 0.5);
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .history-item i {
+            color: var(--text-grey);
+            margin-right: 15px;
+        }
+
+        .history-info {
+            flex: 1;
+        }
+
+        .history-title {
+            color: var(--text-grey);
+            text-decoration: line-through;
+        }
+
+        .history-date {
+            font-size: 10px;
+            color: var(--text-grey);
+            margin-top: 2px;
+        }
+
+        .btn-restore {
+            background: none;
+            border: none;
+            color: var(--secondary);
+            cursor: pointer;
+        }
+
+        /* ============================================
+           PROFILE TAB
+           ============================================ */
+        .profile-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .avatar-large {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            padding: 4px;
+            background: var(--gradient-2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .avatar-large-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .avatar-large-inner i {
+            font-size: 60px;
+            color: var(--text-primary);
+        }
+
+        .avatar-large-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .camera-btn {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .camera-btn i {
+            font-size: 16px;
+            color: var(--primary);
+        }
+
+        .profile-name {
+            font-size: 26px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .profile-bio {
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .btn-edit {
+            margin-top: 10px;
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 1px solid var(--secondary);
+            background: transparent;
+            color: var(--secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ============================================
+           STATS CARDS
+           ============================================ */
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            width: 110px;
+            padding: 20px;
+            border-radius: 20px;
+            background: var(--bg-secondary);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-card.wide {
+            width: 150px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .stat-card:not(.wide) .stat-value {
+            color: var(--text-primary);
+        }
+
+        .stat-card.wide .stat-value {
+            font-size: 16px;
+            color: var(--secondary);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        /* ============================================
+           DEVELOPER CARD
+           ============================================ */
+        .dev-card {
+            width: 100%;
+            margin-top: 40px;
+            padding: 20px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #1565C0, var(--primary));
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .dev-card i {
+            font-size: 40px;
+            color: white;
+        }
+
+        .dev-title {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        .dev-name {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .dev-university {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .dev-card hr {
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin: 20px 0;
+        }
+
+        .dev-card .school {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* ============================================
+           BOTTOM NAVIGATION
+           ============================================ */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: var(--bg-secondary);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .nav-item i {
+            font-size: 24px;
+            color: var(--text-grey);
+            transition: all 0.3s;
+        }
+
+        .nav-item.active i {
+            color: var(--secondary);
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
+        }
+
+        /* ============================================
+           FLOATING ACTION BUTTON
+           ============================================ */
+        .fab {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(98, 0, 238, 0.5);
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        .fab i {
+            font-size: 28px;
+            color: white;
+        }
+
+        /* ============================================
+           TAB CONTENT SWITCHING
+           ============================================ */
+        .tab-content {
+            display: none;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ============================================
+           LOADING SPINNER
+           ============================================ */
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        /* ============================================
+           MODAL / BOTTOM SHEET (STYLE)
+           ============================================ */
+        .bottom-sheet {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 30px 30px 0 0;
+            padding: 30px 25px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease-out;
+            z-index: 200;
+        }
+
+        .bottom-sheet.show {
+            transform: translateY(0);
+        }
+
+        .bottom-sheet h3 {
+            color: black;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .bottom-sheet input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            background: #f5f5f5;
+            color: black;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        .bottom-sheet input::placeholder {
+            color: #999;
+        }
+
+        .bottom-sheet .btn-save {
+            width: 100%;
+            padding: 15px;
+            border-radius: 15px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* ============================================
+           NAVIGATION BUTTONS (Demo)
+           ============================================ */
+        .nav-buttons {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: none;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Buttons for Demo -->
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="showScreen('splash-screen')">Splash</button>
+        <button class="nav-btn" onclick="showScreen('login-screen')">Login</button>
+        <button class="nav-btn" onclick="showScreen('home-screen')">Home</button>
+    </div>
+
+    <!-- SPLASH SCREEN -->
+    <div id="splash-screen" class="screen active">
+        <div class="splash-logo">
+            <i class="fas fa-check"></i>
+        </div>
+        <h1 class="splash-title">Aplikasi ToDo List</h1>
+        <p class="splash-subtitle">Your Personal Assistant</p>
+        <div class="splash-loader">
+            <i class="fas fa-circle-notch"></i>
+        </div>
+    </div>
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="screen">
+        <div class="login-container">
+            <div class="login-icon" id="login-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h2 class="login-title" id="login-title">Selamat Datang!</h2>
+            <p class="login-subtitle" id="login-subtitle">Silakan login untuk masuk</p>
+
+            <div class="input-group">
+                <div class="input-with-icon">
+                    <i class="fas fa-user"></i>
+                    <input type="text" placeholder="Username" id="username-input">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <div class="input-with-icon">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Password" id="password-input">
+                </div>
+            </div>
+
+            <button class="btn-primary" id="login-btn" onclick="handleLogin()">
+                <span id="btn-text">MASUK</span>
+            </button>
+
+            <div class="toggle-mode">
+                <span id="toggle-text">Belum punya akun? </span>
+                <a id="toggle-link" onclick="toggleMode()">Daftar Dulu</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HOME SCREEN -->
+    <div id="home-screen" class="screen">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <h4>Senin, 15 Januari 2024</h4>
+                <h2>Selamat Pagi, Faiz! 👋</h2>
+            </div>
+            <div class="header-right">
+                <div class="avatar-small">
+                    <i class="fas fa-user"></i>
+                </div>
+                <button class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Gradient Banner -->
+        <div class="gradient-banner">
+            <p class="date">SENIN, 15 JANUARI 2024</p>
+            <p class="subtitle">Today's Focus</p>
+            <p class="focus">Kamu punya 3 tugas yang harus diselesaikan.</p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="bottom-nav">
+            <div class="nav-item active" onclick="switchTab(0)">
+                <i class="fas fa-home"></i>
+            </div>
+            <div class="nav-item" onclick="switchTab(1)">
+                <i class="fas fa-calendar"></i>
+            </div>
+            <div class="nav-item" onclick="switchTab(2)">
+                <i class="fas fa-history"></i>
+            </div>
+            <div class="nav-item" onclick="switchTab(3)">
+                <i class="fas fa-user"></i>
+            </div>
+        </div>
+
+        <!-- Tab 0: Active Tasks -->
+        <div class="tab-content active" id="tab-0">
+            <div class="task-list">
+                <div class="task-item">
+                    <div class="task-checkbox"></div>
+                    <div class="task-info">
+                        <p class="task-title">Meeting Proyek Flutter</p>
+                        <p class="task-date">15 Januari 2024</p>
+                    </div>
+                    <button class="task-delete">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                <div class="task-item">
+                    <div class="task-checkbox"></div>
+                    <div class="task-info">
+                        <p class="task-title">Submit Tugas Akhir</p>
+                        <p class="task-date">16 Januari 2024</p>
+                    </div>
+                    <button class="task-delete">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                <div class="task-item">
+                    <div class="task-checkbox"></div>
+                    <div class="task-info">
+                        <p class="task-title">Review Code</p>
+                        <p class="task-date">17 Januari 2024</p>
+                    </div>
+                    <button class="task-delete">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 1: Calendar -->
+        <div class="tab-content" id="tab-1">
+            <h3 class="calendar-title">Jadwal 7 Hari Kedepan</h3>
+            <div class="calendar-scroll">
+                <div class="calendar-day selected">
+                    <p class="day-name">SEN</p>
+                    <p class="day-number">15</p>
+                    <div class="calendar-dot"></div>
+                </div>
+                <div class="calendar-day">
+                    <p class="day-name">SEL</p>
+                    <p class="day-number">16</p>
+                    <div class="calendar-dot"></div>
+                </div>
+                <div class="calendar-day">
+                    <p class="day-name">RAB</p>
+                    <p class="day-number">17</p>
+                </div>
+                <div class="calendar-day">
+                    <p class="day-name">KAM</p>
+                    <p class="day-number">18</p>
+                </div>
+                <div class="calendar-day">
+                    <p class="day-name">JUM</p>
+                    <p class="day-number">19</p>
+                </div>
+                <div class="calendar-day">
+                    <p class="day-name">SAB</p>
+                    <p class="day-number">20</p>
+                </div>
+                <div class="calendar-day">
+                    <p class="day-name">MIN</p>
+                    <p class="day-number">21</p>
+                </div>
+            </div>
+            <div class="task-list">
+                <div class="task-item selected">
+                    <div class="task-checkbox"></div>
+                    <div class="task-info">
+                        <p class="task-title">Meeting Proyek Flutter</p>
+                        <p class="task-date">15 Januari 2024</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: History -->
+        <div class="tab-content" id="tab-2">
+            <div class="history-item">
+                <i class="fas fa-check-circle"></i>
+                <div class="history-info">
+                    <p class="history-title">Belajar Flutter Dasar</p>
+                    <p class="history-date">Deadline: 10 Januari 2024</p>
+                </div>
+                <button class="btn-restore">
+                    <i class="fas fa-trash-restore"></i>
+                </button>
+            </div>
+            <div class="history-item">
+                <i class="fas fa-check-circle"></i>
+                <div class="history-info">
+                    <p class="history-title">Buat UI Login</p>
+                    <p class="history-date">Deadline: 8 Januari 2024</p>
+                </div>
+                <button class="btn-restore">
+                    <i class="fas fa-trash-restore"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab 3: Profile -->
+        <div class="tab-content" id="tab-3">
+            <div class="profile-header">
+                <div class="avatar-large">
+                    <div class="avatar-large-inner">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="camera-btn">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                </div>
+                <h2 class="profile-name">Faiz</h2>
+                <p class="profile-bio">Informatics Student</p>
+                <button class="btn-edit">
+                    <i class="fas fa-edit"></i>
+                    Edit Profil
+                </button>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <p class="stat-value">12</p>
+                    <p class="stat-label">Total Selesai</p>
+                </div>
+                <div class="stat-card wide">
+                    <p class="stat-value">RAJIN</p>
+                    <p class="stat-label">Level</p>
+                </div>
+            </div>
+
+            <div class="dev-card">
+                <i class="fas fa-code"></i>
+                <p class="dev-title">DEVELOPER INFO</p>
+                <h3 class="dev-name">Faiz IT</h3>
+                <p class="dev-university">Informatics Engineering</p>
+                <hr>
+                <div class="school">
+                    <i class="fas fa-school"></i>
+                    <span>Universitas Muhammadiyah Semarang</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAB -->
+        <div class="fab">
+            <i class="fas fa-plus"></i>
+        </div>
+    </div>
+
+    <script>
+        // Screen Navigation
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // Login Mode Toggle
+        let isLoginMode = true;
+        function toggleMode() {
+            isLoginMode = !isLoginMode;
+            const icon = document.getElementById('login-icon');
+            const title = document.getElementById('login-title');
+            const subtitle = document.getElementById('login-subtitle');
+            const btnText = document.getElementById('btn-text');
+            const toggleText = document.getElementById('toggle-text');
+            const toggleLink = document.getElementById('toggle-link');
+            
+            if (isLoginMode) {
+                icon.innerHTML = '<i class="fas fa-lock"></i>';
+                icon.classList.remove('register-mode');
+                title.textContent = 'Selamat Datang!';
+                subtitle.textContent = 'Silakan login untuk masuk';
+                btnText.textContent = 'MASUK';
+                toggleText.textContent = 'Belum punya akun? ';
+                toggleLink.textContent = 'Daftar Dulu';
+            } else {
+                icon.innerHTML = '<i class="fas fa-user-plus"></i>';
+                icon.classList.add('register-mode');
+                title.textContent = 'Buat Akun Baru';
+                subtitle.textContent = 'Simpan data anda secara lokal';
+                btnText.textContent = 'DAFTAR';
+                toggleText.textContent = 'Sudah punya akun? ';
+                toggleLink.textContent = 'Login Aja';
+            }
+            
+            document.getElementById('username-input').value = '';
+            document.getElementById('password-input').value = '';
+        }
+
+        // Handle Login
+        function handleLogin() {
+            const btn = document.getElementById('login-btn');
+            btn.innerHTML = '<div class="spinner"></div>';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                showScreen('home-screen');
+                btn.innerHTML = '<span id="btn-text">MASUK</span>';
+                btn.disabled = false;
+            }, 1500);
+        }
+
+        // Tab Switching
+        function switchTab(tabIndex) {
+            // Update nav items
+            document.querySelectorAll('.nav-item').forEach((item, index) => {
+                item.classList.toggle('active', index === tabIndex);
+            });
+            
+            // Update tab contents
+            document.querySelectorAll('.tab-content').forEach((content, index) => {
+                content.classList.toggle('active', index === tabIndex);
+            });
+        }
+
+        // Auto navigate from splash to login after 3 seconds
+        setTimeout(() => {
+            showScreen('login-screen');
+        }, 3000);
+    </script>
+</body>
+</html>

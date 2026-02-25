@@ -35,7 +35,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final TextEditingController _dateController = TextEditingController();
 
   // --- STATE PROFIL (DATA PENGGUNA - Menggunakan Nilai Default) ---
-  String _username = "Toriq";
+  String _username = "Faiz";
   String _univ = "Informatics Student";
   File? _profileImage;
   final ImagePicker _picker = ImagePicker();
@@ -45,7 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
   // ⭐️ FUNGSI MUAT DATA DARI HIVE
   void _loadProfileData() {
     // 1. Muat data teks
-    String loadedName = _profileBox.get(NAME_KEY, defaultValue: "Toriq");
+    String loadedName = _profileBox.get(NAME_KEY, defaultValue: "Faiz");
     String loadedUniv = _profileBox.get(UNIV_KEY, defaultValue: "Informatics Student");
 
     // 2. Muat Path Gambar
@@ -709,7 +709,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: 10),
                 const Text("DEVELOPER INFO", style: TextStyle(color: Colors.white70, letterSpacing: 2, fontSize: 12)),
                 const SizedBox(height: 10),
-                const Text("Toriq IT", style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
+                const Text("Faiz IT", style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
                 const Text("Informatics Engineering", style: TextStyle(color: Colors.white70)),
                 const Divider(color: Colors.white24, height: 30),
                 Row(

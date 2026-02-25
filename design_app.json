@@ -1,0 +1,505 @@
+{
+  "app_name": "ToDo List App",
+  "theme": {
+    "mode": "dark",
+    "colors": {
+      "background_primary": "#121212",
+      "background_secondary": "#1E1E1E",
+      "background_tertiary": "#0F0F0F",
+      "primary": "#6200EE",
+      "secondary": "#00E5FF",
+      "accent": "#D500F9",
+      "text_primary": "#FFFFFF",
+      "text_secondary": "#9E9E9E",
+      "text_grey": "#6B6B6B",
+      "error": "#F44336",
+      "success": "#4CAF50"
+    },
+    "gradients": {
+      "banner": ["#7F00FF", "#00E5FF"],
+      "avatar": ["#D500F9", "#00E5FF"],
+      "dev_card": ["#1565C0", "#6200EE"]
+    },
+    "fonts": {
+      "family": "Poppins",
+      "sizes": {
+        "xs": 10,
+        "sm": 12,
+        "md": 14,
+        "lg": 16,
+        "xl": 18,
+        "xxl": 22,
+        "xxxl": 26,
+        "title": 28
+      }
+    },
+    "border_radius": {
+      "small": 8,
+      "medium": 12,
+      "large": 16,
+      "xlarge": 20,
+      "round": 25,
+      "circle": 999
+    }
+  },
+  "screens": {
+    "splash": {
+      "id": "splash_screen",
+      "duration_seconds": 3,
+      "elements": [
+        {
+          "type": "logo_container",
+          "width": 100,
+          "height": 100,
+          "border_radius": 25,
+          "gradient": "avatar",
+          "icon": {
+            "name": "check",
+            "size": 60,
+            "color": "#FFFFFF"
+          },
+          "shadow": {
+            "color": "rgba(213, 0, 249, 0.5)",
+            "blur": 30,
+            "offset": [0, 0]
+          }
+        },
+        {
+          "type": "title",
+          "text": "Aplikasi ToDo List",
+          "font_size": 28,
+          "font_weight": "bold",
+          "gradient": "avatar"
+        },
+        {
+          "type": "subtitle",
+          "text": "Your Personal Assistant",
+          "color": "#9E9E9E"
+        },
+        {
+          "type": "loading",
+          "icon": "circle-notch",
+          "color": "#D500F9"
+        }
+      ]
+    },
+    "login": {
+      "id": "login_screen",
+      "elements": [
+        {
+          "type": "icon_container",
+          "width": 80,
+          "height": 80,
+          "border_radius": 50,
+          "border_width": 2,
+          "border_color": "#00E5FF",
+          "icon": {
+            "name": "lock",
+            "size": 40,
+            "color": "#00E5FF"
+          },
+          "shadow": {
+            "color": "rgba(0, 229, 255, 0.3)",
+            "blur": 20
+          }
+        },
+        {
+          "type": "title",
+          "id": "login_title",
+          "text": "Selamat Datang!",
+          "font_size": 24,
+          "font_weight": "bold"
+        },
+        {
+          "type": "subtitle",
+          "id": "login_subtitle",
+          "text": "Silakan login untuk masuk",
+          "color": "#9E9E9E"
+        },
+        {
+          "type": "text_field",
+          "id": "username",
+          "placeholder": "Username",
+          "icon": "user",
+          "prefix_color": "#D500F9"
+        },
+        {
+          "type": "text_field",
+          "id": "password",
+          "placeholder": "Password",
+          "icon": "lock",
+          "is_password": true,
+          "prefix_color": "#D500F9"
+        },
+        {
+          "type": "button",
+          "id": "login_btn",
+          "text": "MASUK",
+          "background_color": "#D500F9",
+          "height": 50,
+          "border_radius": 12,
+          "font_weight": "bold"
+        },
+        {
+          "type": "toggle_mode",
+          "text_before": "Belum punya akun? ",
+          "link_text": "Daftar Dulu",
+          "link_color": "#00E5FF"
+        }
+      ]
+    },
+    "home": {
+      "id": "home_screen",
+      "tabs": [
+        {
+          "id": "tab_0",
+          "name": "home",
+          "icon": "home",
+          "elements": [
+            {
+              "type": "header",
+              "elements": [
+                {
+                  "type": "date_text",
+                  "format": "EEEE, d MMMM yyyy",
+                  "locale": "id_ID",
+                  "color": "#9E9E9E",
+                  "size": 12
+                },
+                {
+                  "type": "greeting",
+                  "template": "Selamat {time}, {name}! 👋",
+                  "variables": {
+                    "time": ["Pagi", "Siang", "Sore", "Malam"],
+                    "name": "Faiz"
+                  },
+                  "size": 20,
+                  "weight": "bold"
+                }
+              ]
+            },
+            {
+              "type": "profile_section",
+              "elements": [
+                {
+                  "type": "avatar",
+                  "size": 40,
+                  "border_width": 2,
+                  "border_color": "#00E5FF",
+                  "placeholder_icon": "user"
+                },
+                {
+                  "type": "logout_button",
+                  "icon": "sign-out-alt",
+                  "color": "#F44336",
+                  "background": "rgba(244, 67, 54, 0.1)",
+                  "border_radius": 12
+                }
+              ]
+            },
+            {
+              "type": "gradient_banner",
+              "gradient": "banner",
+              "elements": [
+                {
+                  "type": "date",
+                  "format": "EEEE, d MMMM y",
+                  "locale": "id_ID",
+                  "weight": 600
+                },
+                {
+                  "type": "subtitle",
+                  "text": "Today's Focus"
+                },
+                {
+                  "type": "focus_text",
+                  "template": "Kamu punya {count} tugas yang harus diselesaikan.",
+                  "condition": "count > 0",
+                  "alternative": "Semua tugas selesai! Santai dulu."
+                }
+              ]
+            },
+            {
+              "type": "task_list",
+              "empty_state": {
+                "icon": "rocket-launch",
+                "text": "Semua Tuntas!"
+              },
+              "item": {
+                "type": "task_item",
+                "checkbox": {
+                  "border_width": 2,
+                  "border_color": "#00E5FF",
+                  "border_radius": 6
+                },
+                "swipe_action": {
+                  "direction": "end_to_start",
+                  "background_color": "#B71C1C",
+                  "icon": "trash"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "tab_1",
+          "name": "calendar",
+          "icon": "calendar",
+          "elements": [
+            {
+              "type": "section_title",
+              "text": "Jadwal 7 Hari Kedepan"
+            },
+            {
+              "type": "calendar_scroll",
+              "days": 7,
+              "item": {
+                "type": "calendar_day",
+                "padding": "15px",
+                "border_radius": 20,
+                "selected_state": {
+                  "background": "#6200EE",
+                  "border_color": "#00E5FF"
+                },
+                "elements": [
+                  {
+                    "type": "day_name",
+                    "format": "EEE",
+                    "locale": "id_ID",
+                    "uppercase": true
+                  },
+                  {
+                    "type": "day_number",
+                    "format": "d",
+                    "weight": "bold"
+                  },
+                  {
+                    "type": "task_indicator",
+                    "color": "#00E5FF"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "tab_2",
+          "name": "history",
+          "icon": "history",
+          "elements": [
+            {
+              "type": "history_list",
+              "empty_state": {
+                "text": "Belum ada riwayat."
+              },
+              "item": {
+                "type": "history_item",
+                "icon": "check-circle",
+                "color": "#9E9E9E",
+                "decoration": "line-through",
+                "trailing": {
+                  "icon": "restore",
+                  "color": "#00E5FF",
+                  "action": "restore_task"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "tab_3",
+          "name": "profile",
+          "icon": "user",
+          "elements": [
+            {
+              "type": "profile_header",
+              "elements": [
+                {
+                  "type": "avatar_large",
+                  "size": 130,
+                  "gradient": "avatar",
+                  "inner_color": "#1E1E1E",
+                  "placeholder_icon": "user"
+                },
+                {
+                  "type": "camera_button",
+                  "position": "bottom_right",
+                  "size": 36,
+                  "background": "#FFFFFF",
+                  "icon": {
+                    "name": "camera",
+                    "color": "#6200EE"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "profile_info",
+              "name": {
+                "text": "Faiz",
+                "size": 26,
+                "weight": "bold"
+              },
+              "bio": {
+                "text": "Informatics Student",
+                "color": "#9E9E9E"
+              },
+              "edit_button": {
+                "text": "Edit Profil",
+                "icon": "edit",
+                "color": "#00E5FF"
+              }
+            },
+            {
+              "type": "stats_container",
+              "layout": "center",
+              "gap": 20,
+              "cards": [
+                {
+                  "type": "stat_card",
+                  "width": 110,
+                  "value_source": "total_completed",
+                  "label": "Total Selesai",
+                  "value_style": {
+                    "size": 32,
+                    "weight": "bold",
+                    "color": "#FFFFFF"
+                  }
+                },
+                {
+                  "type": "stat_card",
+                  "width": 150,
+                  "value_source": "level",
+                  "label": "Level",
+                  "conditions": [
+                    { "value": ">10", "result": "PRO MASTER" },
+                    { "value": ">5", "result": "RAJIN" },
+                    { "default": true, "result": "PEMULA" }
+                  ],
+                  "value_style": {
+                    "size": 16,
+                    "weight": "bold",
+                    "color": "#00E5FF"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "developer_card",
+              "gradient": "dev_card",
+              "elements": [
+                {
+                  "type": "icon",
+                  "name": "code",
+                  "size": 40,
+                  "color": "#FFFFFF"
+                },
+                {
+                  "type": "title",
+                  "text": "DEVELOPER INFO",
+                  "letter_spacing": 2
+                },
+                {
+                  "type": "name",
+                  "text": "Faiz IT",
+                  "size": 22,
+                  "weight": "bold"
+                },
+                {
+                  "type": "university",
+                  "text": "Informatics Engineering"
+                },
+                {
+                  "type": "divider",
+                  "color": "rgba(255,255,255,0.2)"
+                },
+                {
+                  "type": "school",
+                  "icon": "school",
+                  "text": "Universitas Muhammadiyah Semarang"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "bottom_navigation": {
+        "height": 60,
+        "items": [
+          { "icon": "home", "label": "Home" },
+          { "icon": "calendar", "label": "Kalender" },
+          { "icon": "history", "label": "Riwayat" },
+          { "icon": "user", "label": "Profil" }
+        ],
+        "active_color": "#00E5FF",
+        "inactive_color": "#9E9E9E"
+      },
+      "floating_action_button": {
+        "size": 60,
+        "background": "#6200EE",
+        "icon": {
+          "name": "plus",
+          "size": 28,
+          "color": "#FFFFFF"
+        },
+        "position": "center_docked",
+        "elevation": 10
+      }
+    }
+  },
+  "navigation_flow": [
+    {
+      "screen": "splash",
+      "duration": 3000,
+      "next": "onboarding",
+      "condition": "first_launch"
+    },
+    {
+      "screen": "onboarding",
+      "pages": 3,
+      "next": "login"
+    },
+    {
+      "screen": "login",
+      "actions": ["login", "register"],
+      "next": "home"
+    },
+    {
+      "screen": "home",
+      "bottom_nav": true,
+      "fab": true
+    }
+  ],
+  "data_models": {
+    "task": {
+      "fields": [
+        { "name": "title", "type": "String" },
+        { "name": "date", "type": "String" },
+        { "name": "isDone", "type": "bool" },
+        { "name": "completedTime", "type": "DateTime?", "nullable": true }
+      ]
+    },
+    "user_profile": {
+      "fields": [
+        { "name": "name", "type": "String", "default": "Faiz" },
+        { "name": "university", "type": "String", "default": "Informatics Student" },
+        { "name": "imagePath", "type": "String?", "nullable": true }
+      ]
+    }
+  },
+  "storage": {
+    "hive": {
+      "boxes": [
+        { "name": "dataBox", "purpose": "tasks and user profile" }
+      ]
+    },
+    "shared_preferences": {
+      "keys": [
+        "registeredUser",
+        "registeredPass", 
+        "isLoggedIn",
+        "onboardingCompleted"
+      ]
+    }
+  }
+}
